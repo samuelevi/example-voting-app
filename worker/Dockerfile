@@ -23,13 +23,12 @@ RUN dotnet publish -c release -o /app -a $TARGETARCH --self-contained false --no
 
 
 # app image
-FROM mcr.microsoft.com/dotnet/runtime:10.0.13
+FROM mcr.microsoft.com/dotnet/runtime:10.0.14
 
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 
- 
 WORKDIR /app
 
 COPY --from=build /app .
