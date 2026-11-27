@@ -28,6 +28,9 @@ RUN useradd --system --uid 10001 --create-home appuser
 
 COPY . .
 
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
 # Non-root users can't bind to ports below 1024, so listen on 8080
 EXPOSE 8080
 USER appuser

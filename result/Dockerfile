@@ -16,6 +16,9 @@ RUN npm ci && \
 ENV PORT=8080
 EXPOSE 8080
 
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
 # dev: adds nodemon for file watching (used by docker compose locally)
 FROM base AS dev
 RUN npm install -g nodemon
