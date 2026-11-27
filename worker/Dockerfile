@@ -22,14 +22,16 @@ COPY . .
 RUN dotnet publish -c release -o /app -a $TARGETARCH --self-contained false --no-restore
 
 
+# app image
+FROM mcr.microsoft.com/dotnet/runtime:10.0.13
+WORKDIR /app
+
+
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 
  
-# app image
-FROM mcr.microsoft.com/dotnet/runtime:10.0.13
-WORKDIR /app
 COPY --from=build /app .
 RUN useradd --system --uid 10001 --no-create-home appuser
 USER appuser
