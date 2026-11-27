@@ -1,11 +1,15 @@
 # Voting App: DevOps Capstone 1 ("Ship It")
 
-A fork of `dockersamples/example-voting-app`, taken from source code to an automated, scanned, containerised deployment.
+![CI](https://github.com/samuelevi/example-voting-app/actions/workflows/ci.yml/badge.svg)
 
-- **Containers:** hardened Dockerfiles (pinned bases, non-root, `.dockerignore`)
-- **Infrastructure as code:** Terraform builds an EKS cluster in the default VPC
-- **CI:** GitHub Actions runs checks, an end-to-end test, a build, a Trivy scan and a push, tagged with the commit SHA
-- **Deploy:** one Helm chart, one values file, with a demonstrated rollback
+A multi-service app (Python, Node.js, .NET, Redis, PostgreSQL) taken from source code to an automated, scanned deployment on Amazon EKS.
+
+**What this demonstrates**
+- **Secure containers:** pinned, non-root images, with a Trivy gate that blocks fixable HIGH/CRITICAL vulnerabilities before anything is published
+- **Infrastructure as code:** EKS cluster, node group and IAM roles built with Terraform
+- **CI/CD:** GitHub Actions runs tests, build, scan, push (tagged by commit SHA) and Helm deploy, using GitHub OIDC with no stored AWS keys
+- **Safe releases:** Helm chart with a tested failed-release rollback
+
 
 ## Status
 
